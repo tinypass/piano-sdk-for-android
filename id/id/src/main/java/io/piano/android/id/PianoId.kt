@@ -214,6 +214,18 @@ public class PianoId {
         public const val WIDGET_REGISTER: String = "register"
 
         /**
+         * Template engine for lightweight templates
+         */
+        @Suppress("unused") // Public API.
+        public const val ENGINE_LIGHTWEIGHT: String = "LIGHTWEIGHT"
+
+        /**
+         * Template engine for classic templates
+         */
+        @Suppress("unused") // Public API.
+        public const val ENGINE_CLASSIC: String = "CLASSIC"
+
+        /**
          * Client ID key for OAuth providers
          */
         @Suppress("unused") // Public API.

@@ -9,6 +9,10 @@ public final class io/piano/android/id/BuildConfig {
 public final class io/piano/android/id/FormHelper {
 	public static final field INSTANCE Lio/piano/android/id/FormHelper;
 	public static final fun buildUrl (Ljava/lang/String;ZLjava/lang/String;)Ljava/lang/String;
+	public static final fun buildUrl (Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public static final fun buildUrl (Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public static final fun buildUrl (Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun buildUrl$default (Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
 }
 
 public final class io/piano/android/id/PianoId {
@@ -18,6 +22,8 @@ public final class io/piano/android/id/PianoId {
 	public static final field ENDPOINT_PRODUCTION_AUSTRALIA Ljava/lang/String;
 	public static final field ENDPOINT_PRODUCTION_EUROPE Ljava/lang/String;
 	public static final field ENDPOINT_SANDBOX Ljava/lang/String;
+	public static final field ENGINE_CLASSIC Ljava/lang/String;
+	public static final field ENGINE_LIGHTWEIGHT Ljava/lang/String;
 	public static final field KEY_CLIENT_ID Ljava/lang/String;
 	public static final field RESULT_ERROR I
 	public static final field WIDGET_LOGIN Ljava/lang/String;
@@ -44,7 +50,7 @@ public final class io/piano/android/id/PianoId$Companion {
 
 public final class io/piano/android/id/PianoIdActivity : androidx/appcompat/app/AppCompatActivity, io/piano/android/id/PianoIdJsInterface {
 	public fun <init> ()V
-	public static final fun buildIntent$id_release (Landroid/content/Context;ZLjava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+	public static final fun buildIntent$id_release (Landroid/content/Context;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 	public fun cancel ()V
 	public fun error (Ljava/lang/String;)V
 	public fun loginSuccess (Ljava/lang/String;)V
@@ -100,7 +106,10 @@ public final class io/piano/android/id/PianoIdClient {
 
 public final class io/piano/android/id/PianoIdClient$SignInContext {
 	public final fun disableSignUp ()Lio/piano/android/id/PianoIdClient$SignInContext;
+	public final fun engine (Ljava/lang/String;)Lio/piano/android/id/PianoIdClient$SignInContext;
 	public final fun stage (Ljava/lang/String;)Lio/piano/android/id/PianoIdClient$SignInContext;
+	public final fun templateId (Ljava/lang/String;)Lio/piano/android/id/PianoIdClient$SignInContext;
+	public final fun templateVariantId (Ljava/lang/String;)Lio/piano/android/id/PianoIdClient$SignInContext;
 	public final fun widget (Ljava/lang/String;)Lio/piano/android/id/PianoIdClient$SignInContext;
 }
 

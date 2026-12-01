@@ -29,6 +29,7 @@ import java.util.Locale
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
@@ -243,7 +244,88 @@ class PianoIdClientTest {
         assertTrue { valueCaptor.lastValue.exceptionOrNull()?.cause is IllegalArgumentException }
     }
 
+    private fun String.queryParameters(): Map<String, String?> = toHttpUrl().run {
+        queryParameterNames.associateWith { queryParameter(it) }
+    }
+
+    @Test
+    fun signInUrlWithoutEngine() {
+        val params = pianoIdClient.getSignInUrl(false, null, null, null, TEMPLATE_ID, TEMPLATE_VARIANT_ID)
+            .queryParameters()
+        assertFalse { PianoIdClient.PARAM_ENGINE in params }
+        assertFalse { PianoIdClient.PARAM_TEMPLATE_ID in params }
+        assertFalse { PianoIdClient.PARAM_TEMPLATE_VARIANT_ID in params }
+    }
+
+    @Test
+    fun signInUrlWithEmptyEngine() {
+        val params = pianoIdClient.getSignInUrl(false, null, null, "", TEMPLATE_ID, TEMPLATE_VARIANT_ID)
+            .queryParameters()
+        assertFalse { PianoIdClient.PARAM_ENGINE in params }
+        assertFalse { PianoIdClient.PARAM_TEMPLATE_ID in params }
+        assertFalse { PianoIdClient.PARAM_TEMPLATE_VARIANT_ID in params }
+    }
+
+    @Test
+    fun signInUrlWithEngineAndTemplate() {
+        val params = pianoIdClient.getSignInUrl(
+            false,
+            null,
+            null,
+            PianoId.ENGINE_LIGHTWEIGHT,
+            TEMPLATE_ID,
+            TEMPLATE_VARIANT_ID,
+        ).queryParameters()
+        assertEquals(PianoId.ENGINE_LIGHTWEIGHT, params[PianoIdClient.PARAM_ENGINE])
+        assertEquals(TEMPLATE_ID, params[PianoIdClient.PARAM_TEMPLATE_ID])
+        assertEquals(TEMPLATE_VARIANT_ID, params[PianoIdClient.PARAM_TEMPLATE_VARIANT_ID])
+    }
+
+    @Test
+    fun signInUrlWithEngineOnly() {
+        val params = pianoIdClient.getSignInUrl(false, null, null, PianoId.ENGINE_CLASSIC, "", null)
+            .queryParameters()
+        assertEquals(PianoId.ENGINE_CLASSIC, params[PianoIdClient.PARAM_ENGINE])
+        assertFalse { PianoIdClient.PARAM_TEMPLATE_ID in params }
+        assertFalse { PianoIdClient.PARAM_TEMPLATE_VARIANT_ID in params }
+    }
+
+    @Test
+    fun formUrlWithoutEngine() {
+        val params = pianoIdClient.getFormUrl(DUMMY, true, DUMMY).queryParameters()
+        assertEquals(DUMMY, params[PianoIdClient.PARAM_FORM_NAME])
+        assertFalse { PianoIdClient.PARAM_ENGINE in params }
+        assertFalse { PianoIdClient.PARAM_TEMPLATE_ID in params }
+        assertFalse { PianoIdClient.PARAM_TEMPLATE_VARIANT_ID in params }
+    }
+
+    @Test
+    fun formUrlWithTemplateWithoutEngine() {
+        val params = pianoIdClient.getFormUrl(DUMMY, true, DUMMY, null, TEMPLATE_ID, TEMPLATE_VARIANT_ID)
+            .queryParameters()
+        assertFalse { PianoIdClient.PARAM_ENGINE in params }
+        assertFalse { PianoIdClient.PARAM_TEMPLATE_ID in params }
+        assertFalse { PianoIdClient.PARAM_TEMPLATE_VARIANT_ID in params }
+    }
+
+    @Test
+    fun formUrlWithEngineAndTemplate() {
+        val params = pianoIdClient.getFormUrl(
+            DUMMY,
+            true,
+            DUMMY,
+            PianoId.ENGINE_LIGHTWEIGHT,
+            TEMPLATE_ID,
+            TEMPLATE_VARIANT_ID,
+        ).queryParameters()
+        assertEquals(PianoId.ENGINE_LIGHTWEIGHT, params[PianoIdClient.PARAM_ENGINE])
+        assertEquals(TEMPLATE_ID, params[PianoIdClient.PARAM_TEMPLATE_ID])
+        assertEquals(TEMPLATE_VARIANT_ID, params[PianoIdClient.PARAM_TEMPLATE_VARIANT_ID])
+    }
+
     companion object {
+        const val TEMPLATE_ID = "OTXXXXXXXXXX"
+        const val TEMPLATE_VARIANT_ID = "OTVXXXXXXXXX"
         const val AID = "aid"
         const val DUMMY = "dummy"
         const val NAME = "Name"

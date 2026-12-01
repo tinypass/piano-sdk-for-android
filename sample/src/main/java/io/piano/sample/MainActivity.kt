@@ -82,6 +82,16 @@ class MainActivity : AppCompatActivity() {
             buttonPianoIdLogin.setOnClickListener {
                 authResult.launch(PianoId.getInstance().signIn())
             }
+            buttonPianoIdLoginLightweight.setOnClickListener {
+                authResult.launch(
+                    PianoId.getInstance().signIn()
+                        .engine(PianoId.ENGINE_LIGHTWEIGHT)
+                        .templateId(BuildConfig.LIGHTWEIGHT_LOGIN_TEMPLATE_ID),
+                )
+            }
+            buttonPianoIdLoginClassic.setOnClickListener {
+                authResult.launch(PianoId.getInstance().signIn().engine(PianoId.ENGINE_CLASSIC))
+            }
             buttonPianoIdLogout.setOnClickListener { signOut() }
             buttonPianoIdRefreshToken.setOnClickListener {
                 prefsStorage.pianoIdToken?.run {

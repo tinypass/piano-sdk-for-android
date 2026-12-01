@@ -38,6 +38,9 @@ public class PianoIdActivity : AppCompatActivity(), PianoIdJsInterface {
     private var widget: String? = null
     private var disableSignUp: Boolean = false
     private var stage: String? = null
+    private var engine: String? = null
+    private var templateId: String? = null
+    private var templateVariantId: String? = null
 
     private val webviewBackPressedCallback = object : OnBackPressedCallback(true) {
         override fun handleOnBackPressed() {
@@ -114,7 +117,7 @@ public class PianoIdActivity : AppCompatActivity(), PianoIdJsInterface {
                     }
                 }
             }
-            val url = client.getSignInUrl(disableSignUp, widget, stage)
+            val url = client.getSignInUrl(disableSignUp, widget, stage, engine, templateId, templateVariantId)
             CookieManager.getInstance().setCookie(url, "${client.aid}__ut=")
             progressBar.isIndeterminate = false
             webview.apply {
@@ -194,20 +197,36 @@ public class PianoIdActivity : AppCompatActivity(), PianoIdJsInterface {
         widget = getStringExtra(KEY_WIDGET)
         disableSignUp = getBooleanExtra(KEY_DISABLE_SIGN_UP, false)
         stage = getStringExtra(KEY_STAGE)
+        engine = getStringExtra(KEY_ENGINE)
+        templateId = getStringExtra(KEY_TEMPLATE_ID)
+        templateVariantId = getStringExtra(KEY_TEMPLATE_VARIANT_ID)
     }
 
     internal companion object {
         internal const val KEY_WIDGET = "io.piano.android.id.PianoIdActivity.WIDGET"
         internal const val KEY_DISABLE_SIGN_UP = "io.piano.android.id.PianoIdActivity.DISABLE_SIGN_UP"
         internal const val KEY_STAGE = "io.piano.android.id.PianoIdActivity.STAGE"
+        internal const val KEY_ENGINE = "io.piano.android.id.PianoIdActivity.ENGINE"
+        internal const val KEY_TEMPLATE_ID = "io.piano.android.id.PianoIdActivity.TEMPLATE_ID"
+        internal const val KEY_TEMPLATE_VARIANT_ID = "io.piano.android.id.PianoIdActivity.TEMPLATE_VARIANT_ID"
         internal const val JS_INTERFACE_NAME = "PianoIDMobileSDK"
 
         @JvmStatic
-        internal fun buildIntent(context: Context, disableSignUp: Boolean, widget: String?, stage: String?): Intent =
-            Intent(context, PianoIdActivity::class.java)
-                .putExtra(KEY_DISABLE_SIGN_UP, disableSignUp)
-                .putExtra(KEY_WIDGET, widget)
-                .putExtra(KEY_STAGE, stage)
-                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        internal fun buildIntent(
+            context: Context,
+            disableSignUp: Boolean,
+            widget: String?,
+            stage: String?,
+            engine: String?,
+            templateId: String?,
+            templateVariantId: String?,
+        ): Intent = Intent(context, PianoIdActivity::class.java)
+            .putExtra(KEY_DISABLE_SIGN_UP, disableSignUp)
+            .putExtra(KEY_WIDGET, widget)
+            .putExtra(KEY_STAGE, stage)
+            .putExtra(KEY_ENGINE, engine)
+            .putExtra(KEY_TEMPLATE_ID, templateId)
+            .putExtra(KEY_TEMPLATE_VARIANT_ID, templateVariantId)
+            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
     }
 }

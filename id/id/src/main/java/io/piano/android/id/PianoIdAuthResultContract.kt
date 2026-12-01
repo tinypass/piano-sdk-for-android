@@ -10,7 +10,7 @@ public class PianoIdAuthResultContract : ActivityResultContract<PianoIdClient.Si
     private val client: PianoIdClient by lazy { PianoId.getInstance() }
 
     override fun createIntent(context: Context, input: PianoIdClient.SignInContext): Intent = with(input) {
-        PianoIdActivity.buildIntent(context, disableSignUp, widget, stage)
+        PianoIdActivity.buildIntent(context, disableSignUp, widget, stage, engine, templateId, templateVariantId)
     }
 
     override fun parseResult(resultCode: Int, intent: Intent?): PianoIdAuthResult? = runCatching {

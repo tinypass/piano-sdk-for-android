@@ -27,3 +27,5 @@ ShowFormController(event, currentAccessToken) {
     it.show(activity)
 }
 ```
+
+A "Show form" card with lightweight templates opens the form with the engine and template of the card, no extra code is needed.

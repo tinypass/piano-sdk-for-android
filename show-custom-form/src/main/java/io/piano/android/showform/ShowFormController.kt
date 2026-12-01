@@ -32,7 +32,7 @@ public class ShowFormController(
     private val trackingId = event.eventExecutionContext.trackingId
     override val url: String by lazy {
         with(eventData) {
-            FormHelper.buildUrl(formName, hideCompletedFields, trackingId)
+            FormHelper.buildUrl(formName, hideCompletedFields, trackingId, engine, templateId, templateVariantId)
         }
     }
     override val fragmentTag: String = FRAGMENT_TAG

@@ -17,6 +17,7 @@ val endpoint: String = pianoProperties.getProperty("io.piano.endpoint", "")
 val qaPrefix: String = pianoProperties.getProperty("io.piano.qaPrefix", "")
 val siteUrl: String = pianoProperties.getProperty("siteUrl", "https://example.com/")
 val edgeUrl: String = pianoProperties.getProperty("edgeUrl", "https://example.com/")
+val lightweightLoginTemplateId: String = pianoProperties.getProperty("lightweightLoginTemplateId", "")
 val siteId: String = pianoProperties.getProperty("cxenseSiteid", "1111111111111111111")
 val fbAppId: String = pianoProperties.getProperty("facebookAppId", "1111111111111111")
 val fbAppToken: String = pianoProperties.getProperty("facebookClientToken", "00000000000000000000000000000000")
@@ -32,6 +33,7 @@ android {
         buildConfigField("String", "PIANO_QA_PREFIX", """"$qaPrefix"""")
         buildConfigField("String", "SITE_URL", """"$siteUrl"""")
         buildConfigField("String", "EDGE_URL", """"$edgeUrl"""")
+        buildConfigField("String", "LIGHTWEIGHT_LOGIN_TEMPLATE_ID", """"$lightweightLoginTemplateId"""")
         multiDexEnabled = true
 
         manifestPlaceholders += mapOf(
