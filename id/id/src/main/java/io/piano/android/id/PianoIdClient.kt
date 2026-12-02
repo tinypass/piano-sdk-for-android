@@ -296,7 +296,14 @@ public class PianoIdClient internal constructor(
         ).enqueue(callback.asRetrofitCallback())
     }
 
-    internal fun getSignInUrl(disableSignUp: Boolean, widget: String?, stage: String?): String = hostUrl.newBuilder()
+    internal fun getSignInUrl(
+        disableSignUp: Boolean,
+        widget: String?,
+        stage: String?,
+        engine: String?,
+        templateId: String?,
+        templateVariantId: String?,
+    ): String = hostUrl.newBuilder()
         .encodedPath(AUTH_PATH)
         .addQueryParameter(PARAM_RESPONSE_TYPE, VALUE_RESPONSE_TYPE_TOKEN)
         .addQueryParameter(PARAM_CLIENT_ID, aid)
@@ -323,10 +330,18 @@ public class PianoIdClient internal constructor(
                 )
             }
         }
+        .addTemplateEngine(engine, templateId, templateVariantId)
         .build()
         .toString()
 
-    internal fun getFormUrl(formName: String?, hideCompletedFields: Boolean, trackingId: String) = hostUrl.newBuilder()
+    internal fun getFormUrl(
+        formName: String?,
+        hideCompletedFields: Boolean,
+        trackingId: String,
+        engine: String? = null,
+        templateId: String? = null,
+        templateVariantId: String? = null,
+    ): String = hostUrl.newBuilder()
         .encodedPath(FORM_PATH)
         .addQueryParameter(PARAM_CLIENT_ID, aid)
         .addQueryParameter(PARAM_FORM_NAME, formName ?: "")
@@ -340,8 +355,25 @@ public class PianoIdClient internal constructor(
                 addQueryParameter(PARAM_CONSENTS, it)
             } ?: addQueryParameter(PARAM_IS_CONSENT_MANAGER_ENABLED, false.toString())
         }
+        .addTemplateEngine(engine, templateId, templateVariantId)
         .build()
         .toString()
+
+    // Template ids are sent only together with an engine: the server ignores them without it.
+    private fun HttpUrl.Builder.addTemplateEngine(
+        engine: String?,
+        templateId: String?,
+        templateVariantId: String?,
+    ): HttpUrl.Builder = apply {
+        if (engine.isNullOrEmpty()) return@apply
+        addQueryParameter(PARAM_ENGINE, engine)
+        if (!templateId.isNullOrEmpty()) {
+            addQueryParameter(PARAM_TEMPLATE_ID, templateId)
+        }
+        if (!templateVariantId.isNullOrEmpty()) {
+            addQueryParameter(PARAM_TEMPLATE_VARIANT_ID, templateVariantId)
+        }
+    }
 
     internal fun saveException(exc: PianoIdException): Int = exc.hashCode().also {
         exceptions.append(it, exc)
@@ -408,6 +440,9 @@ public class PianoIdClient internal constructor(
         internal var disableSignUp: Boolean = false
         internal var widget: String? = null
         internal var stage: String? = null
+        internal var engine: String? = null
+        internal var templateId: String? = null
+        internal var templateVariantId: String? = null
 
         /**
          * Turns off the registration screen.
@@ -435,6 +470,37 @@ public class PianoIdClient internal constructor(
          */
         @Suppress("unused") // Public API.
         public fun stage(stage: String?): SignInContext = apply { this.stage = stage }
+
+        /**
+         * Sets the template engine for Piano ID pages. Use {@link PianoId#ENGINE_LIGHTWEIGHT} to show
+         * a lightweight template or {@link PianoId#ENGINE_CLASSIC} to show the classic template.
+         * Without an engine the template configured in the dashboard is shown.
+         *
+         * @param engine {@link PianoId#ENGINE_LIGHTWEIGHT}, {@link PianoId#ENGINE_CLASSIC} or null.
+         * @return {@link SignInContext} instance.
+         */
+        @Suppress("unused") // Public API.
+        public fun engine(engine: String?): SignInContext = apply { this.engine = engine }
+
+        /**
+         * Sets the ID of the template to show. It is used only together with {@link #engine(String)}.
+         *
+         * @param templateId Template ID or null for the template configured in the dashboard.
+         * @return {@link SignInContext} instance.
+         */
+        @Suppress("unused") // Public API.
+        public fun templateId(templateId: String?): SignInContext = apply { this.templateId = templateId }
+
+        /**
+         * Sets the ID of the template variant to show. It is used only together with {@link #engine(String)}.
+         *
+         * @param templateVariantId Template variant ID or null.
+         * @return {@link SignInContext} instance.
+         */
+        @Suppress("unused") // Public API.
+        public fun templateVariantId(templateVariantId: String?): SignInContext = apply {
+            this.templateVariantId = templateVariantId
+        }
     }
 
     internal companion object {
@@ -467,6 +533,9 @@ public class PianoIdClient internal constructor(
         internal const val PARAM_DEVICE_ID = "device_id"
         internal const val PARAM_CONSENTS = "consent"
         internal const val PARAM_IS_CONSENT_MANAGER_ENABLED = "is_consent_manager_enabled"
+        internal const val PARAM_ENGINE = "engine"
+        internal const val PARAM_TEMPLATE_ID = "template_id"
+        internal const val PARAM_TEMPLATE_VARIANT_ID = "template_variant_id"
 
         internal const val VALUE_RESPONSE_TYPE_TOKEN = "token"
         internal const val VALUE_FORCE_REDIRECT = "1"

@@ -69,8 +69,27 @@ authResult.launch(
     // ... configure "Sign In" ...
 )
 ```
+
+To show a lightweight template, set the template engine and, optionally, the template:
+
+Kotlin
+```kotlin
+authResult.launch(
+    PianoId.signIn()
+        .engine(PianoId.ENGINE_LIGHTWEIGHT)
+        .templateId("<TEMPLATE_ID>") // optional
+        .templateVariantId("<TEMPLATE_VARIANT_ID>") // optional
+)
+```
+- Without `engine`, the template configured in the dashboard is shown.
+- `PianoId.ENGINE_LIGHTWEIGHT` without `templateId` shows the lightweight login template configured in the dashboard,
+  or the classic template if none is set.
+- `PianoId.ENGINE_CLASSIC` shows the classic template, even if a lightweight template is set in the dashboard.
+- `templateId` and `templateVariantId` are ignored without `engine`.
+- Lightweight templates require lightweight Piano ID to be enabled for your application.
+
 Note:
-> The activity loads preconfigured template from dashboard. Links in the template are processed differently:
+> The activity loads the template selected by the engine and template settings above, or the template configured in the dashboard. Links in the template are processed differently:
 > - normal link - opens within app instead current page, user can return back via system button (page will be reloaded)
 > - link with `target="_blank"` - opens externally in browser
 

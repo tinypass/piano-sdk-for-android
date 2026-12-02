@@ -91,6 +91,9 @@ public data class SetResponseVariable(
  * @property containerSelector The CSS selector of the container to display the form in.
  * @property displayMode The display mode for the form.
  * @property showCloseButton A boolean flag indicating whether to show a close button for the form.
+ * @property templateId The ID of the template to show the form with, if applicable.
+ * @property templateVariantId The ID of the template variant to show the form with, if applicable.
+ * @property engine The template engine of the form, for example `LIGHTWEIGHT`. It is null for classic forms.
  */
 @JsonClass(generateAdapter = true)
 public data class ShowForm(
@@ -99,6 +102,9 @@ public data class ShowForm(
     override val containerSelector: String,
     override val displayMode: DisplayMode,
     override val showCloseButton: Boolean,
+    val templateId: String? = null,
+    val templateVariantId: String? = null,
+    val engine: String? = null,
 ) : EventType(),
     BaseShowType
 

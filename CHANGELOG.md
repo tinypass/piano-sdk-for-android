@@ -1,5 +1,10 @@
 # Piano SDK for Android
 
+## v2.13.5
+* Added `engine`, `templateId` and `templateVariantId` to `PianoIdClient.SignInContext` for choosing the template engine and the template of Piano ID pages. Added `PianoId.ENGINE_LIGHTWEIGHT` and `PianoId.ENGINE_CLASSIC`. Without an engine, the template configured in the dashboard is shown, as before.
+* Added `engine`, `templateId` and `templateVariantId` to the `ShowForm` event. `ShowFormController` opens the form with the engine and template of the "Show form" card.
+* Added optional `engine`, `templateId` and `templateVariantId` arguments to `FormHelper.buildUrl`.
+
 ## v2.13.4
 * Replaced `Composer.logExposure(trackingId, ...)` with `Composer.logExposure(event, ...)`. It sends the page context and custom parameters of the experience request that returned the event, and the browser ID and user token at the moment of the experience response.
 
