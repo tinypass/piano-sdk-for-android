@@ -7,3 +7,4 @@ bin
 local.properties
 *.iml
 piano.properties
+.ai

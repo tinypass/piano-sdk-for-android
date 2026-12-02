@@ -27,6 +27,8 @@ We created a sample app to showcase our SDK and highlight some of the features p
 
 Don't forget to specify `io.piano.aid=$YOUR_AID` in `piano.properties` in `sample` before you start importing!
 
+To try a lightweight Piano ID login template, add `lightweightLoginTemplateId=$TEMPLATE_ID` to the same file. Without it, the "Login (lightweight template)" button shows the lightweight login template configured in the dashboard, or the classic template if none is set.
+
 ### License
 ```
 Copyright 2016 Piano, Inc.

@@ -25,6 +25,30 @@ class SignInContextTest {
         }
     }
 
+    @Test
+    fun engine() {
+        for (x in arrayOf(PianoId.ENGINE_LIGHTWEIGHT, null, PianoId.ENGINE_CLASSIC)) {
+            assertEquals(signInContext, signInContext.engine(x))
+            assertEquals(x, signInContext.engine)
+        }
+    }
+
+    @Test
+    fun templateId() {
+        for (x in arrayOf(DUMMY, null, DUMMY)) {
+            assertEquals(signInContext, signInContext.templateId(x))
+            assertEquals(x, signInContext.templateId)
+        }
+    }
+
+    @Test
+    fun templateVariantId() {
+        for (x in arrayOf(DUMMY, null, DUMMY)) {
+            assertEquals(signInContext, signInContext.templateVariantId(x))
+            assertEquals(x, signInContext.templateVariantId)
+        }
+    }
+
     companion object {
         const val DUMMY = "dummy"
     }

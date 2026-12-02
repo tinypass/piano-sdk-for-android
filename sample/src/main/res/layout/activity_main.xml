@@ -21,6 +21,18 @@
             android:text="Login" />
 
     <Button
+            android:id="@+id/button_piano_id_login_lightweight"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Login (lightweight template)" />
+
+    <Button
+            android:id="@+id/button_piano_id_login_classic"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Login (classic template)" />
+
+    <Button
             android:id="@+id/button_piano_id_logout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
